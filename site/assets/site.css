@@ -82,4 +82,10 @@
      section's label keeps whatever follows it. */
   .section, .entry, .reference-list li { break-inside: avoid; }
   .section-heading { break-after: avoid; }
+
+  /* A heading with one block under it shares a row with that block, so the
+     two already stay together; there the rule would instead tie the whole
+     section to the next one, and carry it over to the next sheet whenever
+     the next one moves on whole (the summary, ahead of the experience). */
+  .section-heading:has(+ :last-child) { break-after: auto; }
 }
