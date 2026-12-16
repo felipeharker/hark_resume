@@ -30,6 +30,7 @@ hark_resume/
   AGENTS.md                   rules for coding agents (CLAUDE.md points here)
   render.yaml                 the Render service, recorded
   resume.md                   a reference copy of the text; not published, not read by anything
+  archive/                    earlier versions of resume.md, one file each; not published
   tools/
     site.mjs                  this site's address, and its running head's links
     serve.mjs                 serve site/ locally
@@ -59,6 +60,19 @@ with place and dates, then a list of what was done. A new section is a
 list near the top, with the same name.
 
 When `site/index.html` and `resume.md` disagree, the page is right.
+
+## Archive
+
+When the resume changes, the old `resume.md` moves to `archive/`, named
+`resume_<date>.md` for the day that version was made, and a new
+`resume.md` takes its place; the page itself is replaced in place, and its
+earlier versions are in the history. `archive/resume_2026-10-20.md` is the
+text the site showed from 2026-10-20 to 2026-12-16.
+
+The PDF of the resume carries the street address, the phone number and the
+referees' email addresses, so it is never committed (`*.pdf` is ignored).
+It is kept on disk, in the local clone's `source/`, with earlier PDFs in
+`source/archive/`.
 
 ## Running and checking
 
