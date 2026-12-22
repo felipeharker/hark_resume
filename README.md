@@ -29,7 +29,6 @@ hark_resume/
   README.md
   AGENTS.md                   rules for coding agents (CLAUDE.md points here)
   wrangler.jsonc              the Cloudflare Worker that publishes site/
-  render.yaml                 the Render service, recorded
   resume.md                   a reference copy of the text; not published, not read by anything
   archive/                    earlier versions of resume.md, one file each; not published
   tools/
@@ -114,8 +113,5 @@ The site's address, resume.felipeharker.org, is the Worker's custom domain, set 
 workers.dev and preview addresses are off, so the site has one address. The old address, felipeharker.org/resume/, redirects
 here from the portfolio (`hark_web`, its `_redirects`).
 
-The site was on Render until 2026-12-22. The Render static site `hark-resume`
-is still there, recorded in [`render.yaml`](render.yaml), and still builds from `main`, but no
-visitor reaches it: the name points at Cloudflare, and the service's
-onrender.com address is off.
-`render.yaml` goes when the service is removed.
+The site was on Render until 2026-12-22. Its Render static site, `hark-resume`, was
+removed that day, and `render.yaml` with it.
