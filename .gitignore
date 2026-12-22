@@ -35,3 +35,5 @@ out/
 # This repo
 # PDFs stay out of the repository for now (hark_web, planning/decisions.md).
 *.pdf
+# Wrangler's local state (wrangler dev)
+.wrangler/
