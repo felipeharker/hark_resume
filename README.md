@@ -28,6 +28,7 @@ felipeharker.org's front page; the print sheet holds in either.
 hark_resume/
   README.md
   AGENTS.md                   rules for coding agents (CLAUDE.md points here)
+  wrangler.jsonc              the Cloudflare Worker that publishes site/
   render.yaml                 the Render service, recorded
   resume.md                   a reference copy of the text; not published, not read by anything
   archive/                    earlier versions of resume.md, one file each; not published
@@ -37,6 +38,7 @@ hark_resume/
     check.mjs                 check the page, its links and the published files
   site/                       published, and nothing else
     index.html                the resume: the source of truth for its text
+    _redirects                read by Cloudflare, not served: a folder's index page
     assets/site.css           its print sheet
     assets/og.jpg             its share card, 1200 x 630
     robots.txt                allow all; names the sitemap
@@ -99,6 +101,18 @@ open (`hark_web`, `planning/roadmap.md`) — leave it as it is unless you are
 deciding it.
 
 ## Deploying
+
+Cloudflare publishes `site/` as it is, from `main`: the Worker `hark-resume`,
+static files with no script, set up in [`wrangler.jsonc`](wrangler.jsonc).
+Workers Builds runs `node tools/check.mjs` on every push to `main`, and
+deploys with `npx wrangler deploy` only if the check passes. Every file
+answers at its own path; `site/_redirects`, which Cloudflare reads and does
+not serve, has a folder's `index.html` answer at the folder.
+
+The site is moving from Render. Until resume.felipeharker.org is pointed at the
+Worker, Render still publishes the same folder and answers at that
+address, as the rest of this section describes; `render.yaml` goes when the
+Render service does.
 
 A Render static site, `hark-resume`, deployed from `main` on every push: no
 build step, publish directory `site`. The settings are recorded in
